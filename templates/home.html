@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block b %}
+<h1>Where are you going?</h1><form><input name=src list=cities placeholder=From value="{{a.src}}" required><input name=dst list=cities placeholder=To value="{{a.dst}}" required><input type=date name=day min="{{today}}" value="{{day}}" required><br>
+Departs after <input type=time name=after value="{{a.after}}"><select name=type><option value="">Any bus type{% for t in TYPES %}<option {{'selected' if a.type==t}}>{{t}}{% endfor %}</select><input name=operator placeholder=Operator value="{{a.operator}}"><button>Search buses</button></form>
+{% for r in found %}<div class=card><b>{{r.business}}</b>, {{r.bustype}}<br>{{r.src}} {{r.dep}} to {{r.dst}} {{r.arr}} ({{r.duration}})<br>Stops: {{r.stops or 'none'}}<br>₹{{r.fare}} per seat <a href="/trip/{{r.id}}/{{day}}">Choose seats</a></div>
+{% else %}{% if day %}<p>No buses match. Try another date or remove a filter.</p>{% endif %}{% endfor %}
+{% endblock %}

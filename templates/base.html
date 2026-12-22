@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Bus Booking</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;700&display=swap" rel=stylesheet>
+<link rel=stylesheet href="{{url_for('static',filename='style.css')}}">
+<datalist id=cities>{% for c in CITIES %}<option value="{{c}}">{% endfor %}</datalist>
+<nav><a href=/>Search buses</a>{% if me %}{% if me.role=='operator' %}<a href=/operator>My routes</a>{% else %}<a href=/trips>My tickets</a>{% endif %}
+<form method=post action=/logout><input type=hidden name=csrf value="{{csrf()}}"><button>Log out</button></form>{% else %}<a href=/login>Log in</a><a href=/register>Register</a>{% endif %}</nav>
+<main>{% for m in get_flashed_messages() %}<p role=alert><b>{{m}}</b></p>{% endfor %}{% block b %}{% endblock %}</main>

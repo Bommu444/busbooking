@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block b %}
+<h1>{{r.business}}, {{day}}</h1><p>{{r.bustype}}, ₹{{r.fare}} per seat. White: available, red: booked, yellow: reserved, grey: blocked.</p>
+<form method=post><input type=hidden name=csrf value="{{csrf()}}"><div class="bus {{'sleeper' if 'Sleeper' in r.bustype}}">{% for n in range(1,total+1) %}<label class="{{state.get(n,'')}}"><input type=checkbox name=seat value={{n}} {{'disabled' if n in state}}> {{n}}</label>{% endfor %}</div>
+{% if me and me.role=='operator' %}<button>Block selected seats</button>{% else %}<div id=people></div><input name=email type=email placeholder="Contact email" value="{{me.email if me}}" required><input name=phone placeholder="Contact phone" value="{{me.phone if me}}" required><button>Continue to payment</button>{% endif %}</form>
+<script src="{{url_for('static',filename='seats.js')}}"></script>
+{% endblock %}

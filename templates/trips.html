@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block b %}
+<h1>My tickets</h1>{% for b in rows %}<div class=card><a href=/booking/{{b.id}}>{{b.pnr}}</a>, {{b.day}}, ₹{{b.amount}}, {{b.status}}</div>{% else %}<p>No tickets yet. Search for a bus to book one.</p>{% endfor %}
+{% endblock %}

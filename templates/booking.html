@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block b %}
+<h1>{{'Invoice' if b.status=='Confirmed' else 'Booking'}} {{b.pnr}}</h1><div class=card>{{r.business}}: {{r.src}} to {{r.dst}}, {{b.day}} at {{r.dep}}<br>
+{% for s in seats %}Seat {{s.seat}}: {{s.pname}}, {{s.age}}, {{s.gender}}<br>{% endfor %}Total ₹{{b.amount}}. Status: {{b.status}} {{b.method or ''}}{% if b.status=='Cancelled' %}<br>Refund due ₹{{b.refund}}{% endif %}</div>
+{% if b.status=='Held' %}<p>Seats are reserved for 10 minutes. This is a demo payment; no money moves.</p><form method=post action=/booking/{{b.id}}/pay><input type=hidden name=csrf value="{{csrf()}}"><select name=method>{% for p in PAYS %}<option>{{p}}{% endfor %}</select> <button>Pay ₹{{b.amount}}</button></form>{% endif %}
+{% if b.status=='Confirmed' and can %}<form method=post action=/booking/{{b.id}}/cancel><input type=hidden name=csrf value="{{csrf()}}"><p>Cancelling now refunds ₹{{refund}}.</p><button>Cancel ticket</button></form>{% endif %}
+{% endblock %}

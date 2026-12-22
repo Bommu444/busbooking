@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block b %}
+<h1>Create an account</h1><form method=post><input type=hidden name=csrf value="{{csrf()}}"><select name=role><option value=customer>Passenger<option value=operator>Bus operator</select><br>
+<input name=name placeholder="Your name" required><input name=email type=email placeholder=Email required><input name=password type=password placeholder="Password (8+)" required><input name=phone placeholder=Phone required><br>
+<p>Operators only</p><input name=business placeholder="Business name"><input name=gst placeholder=GSTIN><input name=address placeholder="Business address"><br><button>Create account</button></form>
+{% endblock %}

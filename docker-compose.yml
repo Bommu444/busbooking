@@ -1,0 +1,14 @@
+services:
+  web:
+    build: .
+    ports: ["5000:5000"]
+    environment:
+      SEED_DEMO: ${SEED_DEMO:-1}
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+    volumes: ["data:/data"]
+    restart: unless-stopped
+volumes:
+  data:

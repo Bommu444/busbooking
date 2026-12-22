@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block b %}
+<h1>Log in</h1><form method=post><input type=hidden name=csrf value="{{csrf()}}"><input name=email type=email placeholder=Email required> <input name=password type=password placeholder=Password required> <button>Log in</button></form>
+{% endblock %}
